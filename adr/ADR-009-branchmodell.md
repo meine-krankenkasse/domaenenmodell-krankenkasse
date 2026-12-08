@@ -12,7 +12,9 @@ Vorgeschlagen wird ein Branchmodell mit drei Rollen: `main`, Versionsbranches un
 
 Bis zur ersten umgesetzten Version übernimmt `main` die Rolle des Zielbranches für den abgestimmten ersten Umfang. Ein zusätzlicher Versionsbranch mit demselben Zweck entfällt. Weitere Versionsbranches entstehen erst bei konkretem Bedarf auf Grundlage des abgestimmten Vorgängerstands.
 
-Feature-Branches entstehen vom vorgesehenen Zielbranch und werden nach fachlicher Abstimmung, Review und erfolgreichen vorhandenen Prüfungen per Pull Request dorthin integriert. Der Merge bestätigt die Aufnahme in den Vertragsumfang beziehungsweise die Planung für diese Version. Er bestätigt keine technische Umsetzung. Noch offene Punkte müssen erkennbar bleiben. Dokumentations- und Pflegeänderungen folgen demselben PR-Verfahren.
+Feature-Branches können im Repository oder in persönlichen Forks liegen. Sie entstehen vom vorgesehenen Zielbranch; bei noch offener Zielversion dient zunächst `main` als Grundlage und Ziel eines Draft-Pull-Requests. Vor dem Merge wird die Zielversion festgelegt und der Pull Request gegebenenfalls auf einen inzwischen angelegten Versionsbranch umgestellt. Nach einem Zielwechsel werden Branch-Grundlage, Änderungen und Prüfungen erneut kontrolliert.
+
+Beiträge werden nach fachlicher Abstimmung, Review und erfolgreichen vorhandenen Prüfungen per Pull Request in ihre festgelegte Zielversion integriert. Der Merge bestätigt die Aufnahme in den Vertragsumfang beziehungsweise die Planung für diese Version. Er bestätigt keine technische Umsetzung. Noch offene Punkte müssen erkennbar bleiben. Dokumentations- und Pflegeänderungen folgen demselben PR-Verfahren.
 
 Mit der ersten Umsetzung wird über eine mögliche neue Bedeutung von `main` entschieden: ausschließlich umgesetzter und freigegebener Vertragsstand, während Versionsbranches kommende Umfänge sammeln. Diese Umstellung und das Versionierungsschema werden mit einer Folgeentscheidung festgelegt.
 
