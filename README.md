@@ -31,30 +31,35 @@ Für eine lokale Austauschdatei bei Bedarf `npm run bundle` ausführen. Die Ausg
 
 Der Workflow führt Bündelung und Prüfungen auch für Pull Requests aus. Veröffentlicht wird die geprüfte Gesamtdatei vom Hauptbranch.
 
-## Branchmodell (Vorschlag)
+## Anforderungsprozess und Branchmodell (Vorschlag)
 
-Das Modell trennt Vorschläge für einzelne Use Cases vom abgestimmten Umfang einer Zielversion. Ein Merge in die Zielversion bedeutet, dass der Use Case zu ihrem Vertragsumfang gehört beziehungsweise für sie eingeplant ist. Er belegt noch keine technische Umsetzung. Die Begründung und die mögliche spätere Umstellung beschreibt [ADR-009](adr/ADR-009-branchmodell.md); der Vorschlag ist noch nicht beschlossen.
+Alle Beteiligten können Use Cases in die gemeinsame Anforderungssammlung einbringen. Die fachlich Verantwortlichen priorisieren sie gemeinsam und bündeln sie zu sinnvollen Produktinkrementen. Die Projektverantwortlichen koordinieren die Ausarbeitung der priorisierten Use Cases als Änderungen am API-Vertrag in GitHub; Beiträge externer Mitwirkender sind willkommen.
+
+Das Branchmodell bildet diese Zuordnung zu Zielversionen ab. Ein Merge in die Zielversion bedeutet, dass der Use Case zu ihrem abgestimmten Vertragsumfang gehört beziehungsweise für sie eingeplant ist. Er belegt noch keine technische Umsetzung. Die Begründung und den Übergang zum Release-Modell beschreibt [ADR-009](adr/ADR-009-branchmodell.md); der Vorschlag ist noch nicht beschlossen.
 
 | Branch | Bedeutung und Verwendung |
 | --- | --- |
-| `main` | Bis zur ersten umgesetzten Version: abgestimmter Umfang der nächsten, ersten Version. Der bereits enthaltene Umfang bleibt hier; `main` ist in dieser Phase selbst das Ziel für Beiträge zur ersten Version. |
-| Versionsbranch | Enthält den abgestimmten oder eingeplanten Vertragsumfang einer weiteren Zielversion. Namen und Versionierung werden noch gemeinsam festgelegt. Für die erste Version wird vorerst kein paralleler Versionsbranch geführt. |
+| `main` | Im vorgesehenen Release-Modell: Vertragsstand des aktuellsten umgesetzten und freigegebenen Releases. Bis zur ersten Umsetzung gilt die Übergangsregel: `main` enthält den abgestimmten Umfang der ersten kommenden Version und ist selbst deren Zielbranch. |
+| Versionsbranch (Release-Candidate-Branch) | Sammelt die abgestimmten oder eingeplanten Vertragsänderungen einer kommenden Zielversion. „Release Candidate“ bezeichnet hier den vorbereiteten Vertragsumfang und bestätigt keine fertige Implementierung. Branch-Namen und Versionierung werden noch gemeinsam festgelegt. Für die erste Version wird während der Übergangsphase kein paralleler Versionsbranch geführt. |
 | `feature/<use_case>` | Enthält den Vorschlag für einen einzelnen Use Case, im Repository oder in einem persönlichen Fork. Grundlage ist der vorgesehene Zielbranch, bei offener Zielversion zunächst `main`. Nach Abstimmung wird der Beitrag per Pull Request in die festgelegte Zielversion gemergt. `<use_case>` steht für einen kurzen, öffentlich geeigneten Namen. |
 
 ### Ablauf für einen Use Case
 
-1. Zielversion nach Möglichkeit benennen. Für die erste Version ist der Zielbranch `main`. Weitere Versionsbranches werden bei konkretem Bedarf vom abgestimmten Stand ihrer Vorgängerversion abgezweigt; die Grundlage wird im zugehörigen Pull Request dokumentiert. Die Zielversion darf für einen ersten Vorschlag noch offen sein.
+1. Use Case beschreiben, gemeinsam priorisieren und einem Produktinkrement beziehungsweise einer Zielversion zuordnen. Für die erste Version ist der Zielbranch `main`. Weitere Versionsbranches werden bei konkretem Bedarf vom abgestimmten Stand ihrer Vorgängerversion abgezweigt; die Grundlage wird im zugehörigen Pull Request dokumentiert. Ein erster Vorschlag darf schon vor Priorisierung und Zuordnung eingebracht werden.
 2. Vom aktuellen Zielbranch, bei offener Zielversion zunächst von `main`, einen `feature/<use_case>`-Branch im Repository oder im persönlichen Fork erstellen und dort die erforderlichen Änderungen an Spezifikation, Beispielen und Dokumentation ausarbeiten.
 3. Einen Pull Request gegen diesen Zielbranch öffnen, bei laufender Ausarbeitung oder offener Zielversion als Draft. Beschreibung: fachlicher Bedarf, vorgeschlagener Umfang, Zielversion beziehungsweise offene Zuordnung und offene Fragen. Vertrauliche Use-Case-Details bleiben außerhalb des öffentlichen Repositorys.
-4. Nach Festlegung der Zielversion, fachlicher Abstimmung, Review und erfolgreichen vorhandenen Prüfungen in den zugehörigen Zielbranch mergen. Offene Punkte dürfen bleiben, wenn sie ausdrücklich dokumentiert sind und die Aufnahme in den geplanten Umfang abgestimmt ist. Anschließend kann der Feature-Branch gelöscht werden.
+4. Nach Priorisierung, Festlegung der Zielversion, fachlicher Abstimmung, Review und erfolgreichen vorhandenen Prüfungen in den zugehörigen Zielbranch mergen. Offene Punkte dürfen bleiben, wenn sie ausdrücklich dokumentiert sind und die Aufnahme in den geplanten Umfang abgestimmt ist. Anschließend kann der Feature-Branch gelöscht werden.
+5. Die technische Umsetzung auf Grundlage des abgestimmten Vertragsumfangs organisieren. Sind weitere Entwicklungsteams erforderlich, werden die nötigen Anforderungen über die vereinbarten Anforderungswege eingebracht. Umsetzung und Freigabe werden gesondert bestätigt.
 
 Beiträge aus persönlichen Forks folgen demselben Ablauf wie Beiträge aus Branches im Repository. Ist die Zielversion noch offen, kann ein Draft-Pull-Request zunächst gegen `main` eröffnet werden; die offene Zuordnung wird in der Beschreibung vermerkt. Vor dem Merge wird die Zielversion festgelegt und der Pull Request gegebenenfalls auf einen inzwischen angelegten Versionsbranch umgestellt. Der Zielbranch muss erst existieren, wenn er als PR-Ziel ausgewählt wird. Nach einem Zielwechsel werden Branch-Grundlage, PR-Diff und Prüfungen erneut kontrolliert und der Quellbranch bei Bedarf angepasst, damit keine fremden Änderungen mit übernommen werden. Vorschläge ohne festgelegte Zielversion bleiben ungemergt.
 
 Korrekturen für mehrere Versionen werden gezielt per Pull Request in die betroffenen Branches übertragen; spätere Versionsbranches werden in dieser Übergangsphase nicht als Ganzes nach `main` zurückgemergt. Reine Dokumentations- und Pflegeänderungen können auf kurzen `docs/<thema>`- beziehungsweise `chore/<thema>`-Branches mit demselben PR-Verfahren erfolgen.
 
-### Übergang nach der ersten Umsetzung
+Erweiterungen bestehender Schnittstellen durchlaufen denselben fachlichen Ablauf. Ihr Umfang wird möglichst zügig abgestimmt und einer Zielversion zugeordnet.
 
-Mit der ersten umgesetzten Version wird gemeinsam entschieden, ob `main` künftig ausschließlich den umgesetzten, freigegebenen Vertragsstand enthält. In diesem möglichen Folgemodell würden neue Umfänge in Versionsbranches gesammelt und erst nach Umsetzung und Freigabe nach `main` übernommen. Die Umstellung erfolgt ausdrücklich, nicht automatisch. Branch-Namen, Versionierung und Release-Kennzeichnung bleiben bis zu dieser Entscheidung offen.
+### Übergang zum Release-Modell
+
+Mit der ersten umgesetzten und freigegebenen Version ist die Umstellung vorgesehen: `main` bildet dann den Vertragsstand des aktuellsten Releases ab. Neue Umfänge werden in Versionsbranches gesammelt und erst nach bestätigter Umsetzung und Freigabe per Pull Request nach `main` übernommen. Die Umstellung wird gemeinsam ausdrücklich bestätigt und dokumentiert; sie tritt nicht allein durch einen Merge oder eine Dokumentationsveröffentlichung ein. Branch-Namen, Versionierung und Release-Kennzeichnung sind vorher noch festzulegen.
 
 Die über GitHub Pages veröffentlichte Dokumentation zeigt derzeit `main` und damit den abgestimmten Planungsstand der ersten Version. Die Veröffentlichung sagt nichts über die technische Verfügbarkeit der beschriebenen Fähigkeiten aus.
 
