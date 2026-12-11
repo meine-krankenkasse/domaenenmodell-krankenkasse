@@ -4,7 +4,7 @@ Status: Vorgeschlagen.
 
 ## Kontext
 
-Der abgestimmte Umfang der ersten kommenden Version liegt bereits auf `main`. Alle Beteiligten sollen Use Cases einbringen können. Die gemeinsame fachliche Priorisierung bündelt sie zu Produktinkrementen; die Projektverantwortlichen koordinieren deren Ausarbeitung als API-Vertrag. Der Prozess dieses Repositorys endet bei der abschließend abgestimmten Vertragsversion. Das Branchmodell soll diesen Anforderungsprozess und den späteren Übergang zu freigegebenen Vertragsreleases abbilden. Die Versionierung und die Namen der Versionsbranches sind noch offen.
+Der abgestimmte Umfang der ersten kommenden Version liegt bereits auf `main`. Vorschläge für einzelne Use Cases, kommende Zielversionen und freigegebene Vertragsversionen sollen durch ihre Branches unterscheidbar sein. Die Versionierung und die Namen der Versionsbranches sind noch offen.
 
 ## Entscheidung
 
@@ -12,11 +12,9 @@ Vorgeschlagen wird ein Branchmodell mit drei Rollen: `main`, Versionsbranches zu
 
 Bis zur abschließenden Abstimmung und Freigabe der ersten Vertragsversion übernimmt `main` die Rolle des Zielbranches für den abgestimmten ersten Umfang. Ein zusätzlicher Versionsbranch mit demselben Zweck entfällt. Weitere Versionsbranches entstehen erst bei konkretem Bedarf auf Grundlage des abgestimmten Vorgängerstands.
 
-Feature-Branches können im Repository oder in persönlichen Forks liegen. Erste Vorschläge sind auch vor der Priorisierung möglich. Sie entstehen vom vorgesehenen Zielbranch; bei noch offener Zielversion dient zunächst `main` als Grundlage und Ziel eines Draft-Pull-Requests. Vor dem Merge erfolgen die gemeinsame Priorisierung und die Festlegung der Zielversion. Der Pull Request wird gegebenenfalls auf einen inzwischen angelegten Versionsbranch umgestellt. Nach einem Zielwechsel werden Branch-Grundlage, Änderungen und Prüfungen erneut kontrolliert.
+Feature-Branches können im Repository oder in persönlichen Forks liegen. Sie entstehen vom vorgesehenen Zielbranch; bei noch offener Zielversion dient zunächst `main` als Grundlage und Ziel eines Draft-Pull-Requests. Vor dem Merge wird die Zielversion festgelegt und der Pull Request gegebenenfalls auf einen inzwischen angelegten Versionsbranch umgestellt. Nach einem Zielwechsel werden Branch-Grundlage, Änderungen und Prüfungen erneut kontrolliert.
 
 Beiträge werden nach fachlicher Abstimmung, Review und erfolgreichen vorhandenen Prüfungen per Pull Request in ihre festgelegte Zielversion integriert. Der Merge bestätigt die Aufnahme in deren vorgesehenen Vertragsumfang; die abschließende Abstimmung der gesamten Version erfolgt gesondert. Noch offene Punkte müssen erkennbar bleiben. Dokumentations- und Pflegeänderungen folgen demselben PR-Verfahren.
-
-Erweiterungen bestehender Schnittstellen folgen demselben fachlichen Prozess und sollen möglichst zügig abgestimmt werden.
 
 Mit der abschließenden Abstimmung und Freigabe der ersten Vertragsversion ist die Umstellung auf das Release-Modell vorgesehen: `main` enthält die aktuellste freigegebene Vertragsversion, während Versionsbranches kommende Umfänge sammeln. Diese werden nach abschließender Abstimmung und Freigabe der jeweiligen Vertragsversion per Pull Request nach `main` übernommen. Die Umstellung wird ausdrücklich gemeinsam bestätigt und dokumentiert; Branch-Namen, Versionierung und Release-Kennzeichnung werden vorher festgelegt.
 
