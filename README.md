@@ -33,12 +33,12 @@ Der Workflow führt Bündelung und Prüfungen auch für Pull Requests aus. Verö
 
 ## Branchmodell (Vorschlag)
 
-Das Modell unterscheidet Vorschläge für einzelne Use Cases, kommende Zielversionen und freigegebene Vertragsversionen. „Release“ bezeichnet eine abgestimmte und zur Veröffentlichung freigegebene Vertragsversion. Die Begründung steht in [ADR-009](adr/ADR-009-branchmodell.md); der Vorschlag ist noch nicht beschlossen.
+Das Branchmodell unterscheidet Vorschläge für einzelne Use Cases, kommende Zielversionen und Releases. Ein Release ist eine abgestimmte und zur Veröffentlichung freigegebene Version der API-Spezifikation. [ADR-009](adr/ADR-009-branchmodell.md) erläutert den Vorschlag.
 
 | Branch | Bedeutung und Verwendung |
 | --- | --- |
-| `main` | Zunächst abgestimmter Umfang und Zielbranch der ersten kommenden Version. Nach deren abschließender Abstimmung und Freigabe: aktuellste freigegebene Vertragsversion. |
-| Versionsbranch (Release-Candidate-Branch) | Sammelt die abgestimmten oder eingeplanten Vertragsänderungen einer kommenden Zielversion. Branch-Namen und Versionierung bleiben offen. Für die erste Version übernimmt zunächst `main` diese Rolle. |
+| `main` | Enthält zunächst den abgestimmten Umfang der ersten Version und ist deren Zielbranch. Ab der ersten Freigabe zeigt `main` die jeweils neueste freigegebene Version der API-Spezifikation. |
+| Versionsbranch (Release-Candidate-Branch) | Sammelt die für eine Zielversion abgestimmten oder eingeplanten Änderungen an der API-Spezifikation. Branch-Namen und Versionierung bleiben offen. Für die erste Version übernimmt zunächst `main` diese Rolle. |
 | `feature/<use_case>` | Vorschlag für einen einzelnen Use Case, im Repository oder in einem persönlichen Fork. `<use_case>` steht für einen kurzen, öffentlich geeigneten Namen. |
 
 ### Branches und Pull Requests
@@ -47,7 +47,7 @@ Versionsbranches entstehen bei konkretem Bedarf vom abgestimmten Stand ihrer Vor
 
 1. Einen Feature-Branch vom aktuellen Zielbranch erstellen und dort die Änderungen ausarbeiten. Bei offener Zielversion dient zunächst `main` als Grundlage.
 2. Einen Pull Request gegen den Zielbranch öffnen, bei laufender Ausarbeitung oder offener Zielversion als Draft. Die Beschreibung nennt den vorgeschlagenen Umfang, die Zielversion beziehungsweise offene Zuordnung und offene Fragen. Vertrauliche Use-Case-Details bleiben außerhalb des öffentlichen Repositorys.
-3. Nach Festlegung der Zielversion, fachlicher Abstimmung, Review und erfolgreichen vorhandenen Prüfungen in den Zielbranch mergen. Dokumentierte offene Punkte sind zulässig, wenn die Aufnahme in den geplanten Vertragsumfang abgestimmt ist. Anschließend kann der Feature-Branch gelöscht werden.
+3. Nach Festlegung der Zielversion, fachlicher Abstimmung, Review und erfolgreichen vorhandenen Prüfungen in den Zielbranch mergen. Dokumentierte offene Punkte sind zulässig, wenn die Aufnahme des Beitrags in die Zielversion abgestimmt ist. Anschließend kann der Feature-Branch gelöscht werden.
 
 Für Forks gilt derselbe Ablauf. Bei offener Zielversion kann ein Draft-PR zunächst gegen `main` gerichtet und später auf den passenden Versionsbranch umgestellt werden. Dieser muss erst existieren, wenn er als PR-Ziel ausgewählt wird. Nach einem Zielwechsel werden Branch-Grundlage, Diff und Prüfungen erneut kontrolliert und der Quellbranch bei Bedarf angepasst. Ohne festgelegte Zielversion bleibt der PR ungemergt.
 
@@ -55,7 +55,7 @@ Korrekturen für mehrere Versionen werden gezielt per Pull Request in die betrof
 
 ### Übergang zum Release-Modell
 
-Mit der abschließenden Abstimmung und Freigabe der ersten Vertragsversion wird der Wechsel zur neuen Rolle von `main` ausdrücklich bestätigt und dokumentiert. Danach werden kommende Vertragsversionen in Versionsbranches gesammelt und nach abschließender Abstimmung und Freigabe per Pull Request nach `main` übernommen. Der Merge eines einzelnen Features ersetzt diese Versionsfreigabe nicht. Branch-Namen, Versionierung und Release-Kennzeichnung sind vor der Umstellung festzulegen.
+Mit der Freigabe der ersten Version der API-Spezifikation bestätigen und dokumentieren wir den Wechsel zur neuen Rolle von `main`. Weitere Versionen bereiten wir in eigenen Versionsbranches vor. Nach abschließender Abstimmung und Freigabe übernehmen wir die jeweilige Version per Pull Request nach `main`. Der Merge eines einzelnen Features ersetzt diese Versionsfreigabe nicht. Branch-Namen, Versionierung und Release-Kennzeichnung sind vor der Umstellung festzulegen.
 
 Die über GitHub Pages veröffentlichte Dokumentation zeigt derzeit `main` und damit den abgestimmten Planungsstand der ersten Version. Die automatische Veröffentlichung ersetzt keine abschließende Versionsabstimmung.
 
